@@ -3,10 +3,18 @@
     --bg: #f4f6f8;
     --surface: #fff;
     --text: #172b40;
+    --muted: #425970;
     --border: #cbd5df;
     --accent: #315c70;
     --on-accent: #fff;
+    --track: #d8e0e9;
+    --danger: #9a2635;
+    --warning: #694608;
+    --warning-bg: #fff7e6;
+    --backdrop: rgb(20 32 45 / 55%);
+    --space-sm: 8px;
     --space: 16px;
+    --space-lg: 24px;
     --radius: 12px;
 }
 
@@ -15,9 +23,12 @@
     --bg: #14202d;
     --surface: #233447;
     --text: #f1f5f9;
+    --muted: #c1cfde;
     --border: #64748b;
     --accent: #9ec8de;
     --on-accent: #14202d;
+    --track: #425670;
+    --danger: #ffb3ba;
+    --warning: #ffe1a2;
+    --warning-bg: #3b3120;
 }
-
-/* TODO: adapt tokens from previous practice. */
