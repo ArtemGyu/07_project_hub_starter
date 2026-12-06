@@ -1,4 +1,4 @@
-import { isProjectList } from './state.js';
+import { isProjectFilter, isProjectList } from './state.js';
 
 const KEY = 'project-hub:v1';
 
@@ -16,7 +16,14 @@ export function readStorage() {
         const data = JSON.parse(saved);
         if (data && isProjectList(data.projects) &&
             [null, 'light', 'dark'].includes(data.theme)) {
-            return { data, warning: '' };
+            return {
+                data: {
+                    projects: data.projects,
+                    theme: data.theme,
+                    filter: isProjectFilter(data.filter) ? data.filter : 'all'
+                },
+                warning: ''
+            };
         }
     } catch {
         // Ошибка разбора и нарушение структуры требуют одинакового восстановления.
@@ -25,9 +32,9 @@ export function readStorage() {
     return { data: null, warning: 'Сохранённые данные повреждены. Загружаем исходные проекты.' };
 }
 
-export function writeStorage(projects, theme) {
+export function writeStorage(projects, theme, filter) {
     try {
-        localStorage.setItem(KEY, JSON.stringify({ projects, theme }));
+        localStorage.setItem(KEY, JSON.stringify({ projects, theme, filter }));
         return true;
     } catch {
         return false;

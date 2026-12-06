@@ -27,6 +27,10 @@ export function isProjectList(projects) {
     ) && new Set(projects.map(project => project.id)).size === projects.length;
 }
 
+export function isProjectFilter(filter) {
+    return filter === 'all' || statuses.has(filter);
+}
+
 export function getVisibleProjects() {
     const query = state.query.trim().toLocaleLowerCase('ru');
     return state.projects.filter(project =>

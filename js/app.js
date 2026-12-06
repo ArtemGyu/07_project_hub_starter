@@ -13,6 +13,7 @@ async function loadProjects() {
     if (saved.data) {
         state.projects = saved.data.projects;
         state.theme = saved.data.theme;
+        state.filter = saved.data.filter;
         state.phase = 'success';
     } else {
         state.phase = 'loading';
@@ -39,7 +40,7 @@ async function loadProjects() {
 }
 
 function saveAndRender() {
-    state.warning = writeStorage(state.projects, state.theme)
+    state.warning = writeStorage(state.projects, state.theme, state.filter)
         ? ''
         : 'Не удалось сохранить изменения. Они доступны до перезагрузки страницы.';
     render();
@@ -98,11 +99,11 @@ function bindEvents() {
     });
     ui.filter.addEventListener('change', () => {
         state.filter = ui.filter.value;
-        render();
+        saveAndRender();
     });
     ui.reset.addEventListener('click', () => {
         resetFilters();
-        render();
+        saveAndRender();
         ui.query.focus();
     });
     ui.retry.addEventListener('click', loadProjects);
