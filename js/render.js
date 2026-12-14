@@ -33,6 +33,7 @@ export function renderTheme() {
     const theme = getTheme();
     document.documentElement.dataset.theme = theme;
     ui.theme.setAttribute('aria-pressed', String(theme === 'dark'));
+    ui.theme.textContent = theme === 'dark' ? 'Тёмная тема' : 'Светлая тема';
 }
 
 systemTheme.addEventListener('change', renderTheme);
